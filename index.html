@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estruturação G30 - Performance Estratégica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #d4d4d8; }
+        .selection-orange::selection { background-color: #ea580c; color: #fff; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="selection-orange" x-data="dashboard" x-cloak>
+
+    <div class="min-h-screen p-4 md:p-8">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- Cabeçalho -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                <div class="flex items-center gap-4">
+                    <img src="https://raw.githubusercontent.com/G30IA/calendarg30/7d28818d56a083747954bcda3210caabfe50a08f/logog30.png" 
+                         alt="G30 Logo" class="h-16 w-auto object-contain">
+                    <div class="h-12 w-[2px] bg-zinc-800 hidden md:block mx-2"></div>
+                    <div>
+                        <h1 class="text-3xl font-black text-white tracking-tighter">
+                            ESTRUTURAÇÃO <span class="text-orange-600">G30</span>
+                        </h1>
+                        <p class="text-zinc-500 font-bold uppercase text-xs tracking-[0.2em]">Implantação de Performance Estratégica</p>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 p-5 rounded-2xl shadow-2xl border border-zinc-800 min-w-[240px]">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Prontidão Operacional</span>
+                        <span class="text-2xl font-black text-orange-500" x-text="progress + '%'"></span>
+                    </div>
+                    <div class="w-full bg-zinc-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-orange-700 to-orange-500 h-full transition-all duration-700 ease-out shadow-[0_0_10px_rgba(249,115,22,0.4)]"
+                             :style="`width: ${progress}%` shadow-lg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação Global -->
+            <div class="mb-10 flex flex-wrap justify-end gap-3">
+                <a href="https://anamedeiros-tech.github.io/plataformag30/" target="_blank"
+                   class="bg-orange-600 hover:bg-orange-700 text-white font-black px-5 py-3 rounded-xl flex items-center gap-2 transition-all transform hover:scale-105 shadow-lg shadow-orange-600/20 group text-xs uppercase tracking-widest">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Plataforma G30 Pro
+                </a>
+                <button @click="showCalendar = true"
+                   class="bg-zinc-800 hover:bg-zinc-700 text-white font-black px-5 py-3 rounded-xl flex items-center gap-2 transition-all transform hover:scale-105 shadow-lg group text-xs uppercase tracking-widest border border-zinc-700">
+                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Calendário 2025
+                </button>
+                <a href="https://anamedeiros-tech.github.io/contrata-o.html/" target="_blank"
+                   class="bg-zinc-800 hover:bg-zinc-700 text-white font-black px-5 py-3 rounded-xl flex items-center gap-2 transition-all transform hover:scale-105 shadow-lg group text-xs uppercase tracking-widest border border-zinc-700">
+                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Contratação
+                </a>
+                <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/manuel-de-contratacao-e-retencao-de-vendedores-1771503966392" target="_blank"
+                   class="bg-zinc-800 hover:bg-zinc-700 text-white font-black px-5 py-3 rounded-xl flex items-center gap-2 transition-all transform hover:scale-105 shadow-lg group text-xs uppercase tracking-widest border border-zinc-700">
+                    <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Manual Vendedores
+                </a>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Marketing -->
+                <div class="bg-zinc-900 rounded-xl shadow-xl border border-zinc-800 p-6 flex flex-col hover:border-orange-500/30 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 rounded-lg bg-orange-600 shadow-lg shadow-orange-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100 uppercase tracking-tight">Marketing</h3>
+                    </div>
+                    <div class="space-y-3 flex-grow">
+                        <template x-for="task in tasks.marketing" :key="task.id">
+                            <div class="group">
+                                <div @click="task.completed = !task.completed" class="flex items-start gap-3 cursor-pointer">
+                                    <div class="mt-0.5 flex-shrink-0">
+                                        <template x-if="task.completed">
+                                            <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                        </template>
+                                        <template x-if="!task.completed">
+                                            <svg class="w-5 h-5 text-zinc-700 group-hover:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                                        </template>
+                                    </div>
+                                    <span :class="task.completed ? 'line-through text-zinc-600' : 'text-zinc-400 group-hover:text-zinc-200'" class="text-sm" x-text="task.text"></span>
+                                </div>
+                                <template x-if="task.hasAction === 'platform'">
+                                    <a href="https://anamedeiros-tech.github.io/plataformag30/" target="_blank" class="mt-2 ml-8 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-amber-400 hover:text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg transition-all">
+                                        Plataforma G30 Pro <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                    </a>
+                                </template>
+                                <template x-if="task.hasAction === 'calendar'">
+                                    <button @click.stop="showCalendar = true" class="mt-2 ml-8 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-orange-500 hover:text-orange-400 bg-orange-500/10 px-3 py-1.5 rounded-lg transition-all">
+                                        Calendário G30 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Comercial -->
+                <div class="bg-zinc-900 rounded-xl shadow-xl border border-zinc-800 p-6 flex flex-col hover:border-orange-500/30 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 rounded-lg bg-orange-600 shadow-lg shadow-orange-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100 uppercase tracking-tight">Comercial</h3>
+                    </div>
+                    <div class="space-y-3 flex-grow">
+                        <template x-for="task in tasks.comercial" :key="task.id">
+                            <div class="group">
+                                <div @click="task.completed = !task.completed" class="flex items-start gap-3 cursor-pointer">
+                                    <div class="mt-0.5 flex-shrink-0">
+                                        <template x-if="task.completed">
+                                            <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                        </template>
+                                        <template x-if="!task.completed">
+                                            <svg class="w-5 h-5 text-zinc-700 group-hover:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                                        </template>
+                                    </div>
+                                    <span :class="task.completed ? 'line-through text-zinc-600' : 'text-zinc-400 group-hover:text-zinc-200'" class="text-sm" x-text="task.text"></span>
+                                </div>
+                                <template x-if="task.hasAction === 'hiring_dash'">
+                                    <a href="https://anamedeiros-tech.github.io/contrata-o.html/" target="_blank" class="mt-2 ml-8 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-400 hover:text-blue-300 bg-blue-500/10 px-3 py-1.5 rounded-lg transition-all">
+                                        Dashboard Contratação <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                    </a>
+                                </template>
+                                <template x-if="task.hasAction === 'manual'">
+                                    <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/manuel-de-contratacao-e-retencao-de-vendedores-1771503966392" target="_blank" class="mt-2 ml-8 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-green-400 hover:text-green-300 bg-green-500/10 px-3 py-1.5 rounded-lg transition-all">
+                                        Manual Retenção <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+                                    </a>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Operacional -->
+                <div class="bg-zinc-900 rounded-xl shadow-xl border border-zinc-800 p-6 flex flex-col hover:border-orange-500/30 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 rounded-lg bg-orange-600 shadow-lg shadow-orange-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100 uppercase tracking-tight">Operacional</h3>
+                    </div>
+                    <div class="space-y-3 flex-grow">
+                        <template x-for="task in tasks.operacional" :key="task.id">
+                            <div @click="task.completed = !task.completed" class="flex items-start gap-3 cursor-pointer group">
+                                <div class="mt-0.5 flex-shrink-0">
+                                    <template x-if="task.completed">
+                                        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    </template>
+                                    <template x-if="!task.completed">
+                                        <svg class="w-5 h-5 text-zinc-700 group-hover:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                                    </template>
+                                </div>
+                                <span :class="task.completed ? 'line-through text-zinc-600' : 'text-zinc-400 group-hover:text-zinc-200'" class="text-sm" x-text="task.text"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Administrativo -->
+                <div class="bg-zinc-900 rounded-xl shadow-xl border border-zinc-800 p-6 flex flex-col hover:border-orange-500/30 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 rounded-lg bg-orange-600 shadow-lg shadow-orange-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100 uppercase tracking-tight">Administrativo</h3>
+                    </div>
+                    <div class="space-y-3 flex-grow">
+                        <template x-for="task in tasks.administrativo" :key="task.id">
+                            <div class="group">
+                                <div @click="task.completed = !task.completed" class="flex items-start gap-3 cursor-pointer">
+                                    <div class="mt-0.5 flex-shrink-0">
+                                        <template x-if="task.completed">
+                                            <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                        </template>
+                                        <template x-if="!task.completed">
+                                            <svg class="w-5 h-5 text-zinc-700 group-hover:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                                        </template>
+                                    </div>
+                                    <span :class="task.completed ? 'line-through text-zinc-600' : 'text-zinc-400 group-hover:text-zinc-200'" class="text-sm" x-text="task.text"></span>
+                                </div>
+                                <template x-if="task.hasAction === 'contracts_training'">
+                                    <a href="https://g30educacaoautomotiva.curseduca.pro/m/t/34?track=isca-g30" target="_blank" class="mt-2 ml-8 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-indigo-400 hover:text-indigo-300 bg-indigo-500/10 px-3 py-1.5 rounded-lg transition-all">
+                                        Treino Contratos <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/></svg>
+                                    </a>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Financeiro -->
+                <div class="bg-zinc-900 rounded-xl shadow-xl border border-zinc-800 p-6 flex flex-col hover:border-orange-500/30 transition-all">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2 rounded-lg bg-orange-600 shadow-lg shadow-orange-600/20">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-zinc-100 uppercase tracking-tight">Financeiro</h3>
+                    </div>
+                    <div class="space-y-3 flex-grow">
+                        <template x-for="task in tasks.financeiro" :key="task.id">
+                            <div @click="task.completed = !task.completed" class="flex items-start gap-3 cursor-pointer group">
+                                <div class="mt-0.5 flex-shrink-0">
+                                    <template x-if="task.completed">
+                                        <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    </template>
+                                    <template x-if="!task.completed">
+                                        <svg class="w-5 h-5 text-zinc-700 group-hover:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+                                    </template>
+                                </div>
+                                <span :class="task.completed ? 'line-through text-zinc-600' : 'text-zinc-400 group-hover:text-zinc-200'" class="text-sm" x-text="task.text"></span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Insight Card -->
+                <div class="bg-gradient-to-br from-zinc-900 to-black rounded-xl border-2 border-dashed border-zinc-800 p-6 flex flex-col justify-between hover:border-orange-500/50 transition-colors">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4 text-orange-500">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <h4 class="font-black text-xs uppercase tracking-[0.2em]">Insight do Especialista</h4>
+                        </div>
+                        <p class="text-white text-xl font-bold leading-tight italic">
+                            "O estoque é o seu capital parado. Se o carro não tem 20 fotos de alta qualidade no primeiro dia, você está perdendo dinheiro em tempo real."
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest">Metodologia G30</span>
+                        <div class="flex gap-1">
+                            <div class="w-2 h-2 rounded-full bg-orange-600"></div>
+                            <div class="w-2 h-2 rounded-full bg-zinc-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-zinc-800"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Timeline Footer -->
+            <div class="mt-12 border-t border-zinc-900 pt-10 pb-20">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+                    <div class="flex items-center gap-4 group">
+                        <div class="w-12 h-12 rounded-full border-2 border-orange-600 flex items-center justify-center font-black text-orange-500 shadow-lg shadow-orange-600/10 transition-transform group-hover:scale-110">1</div>
+                        <div>
+                            <h5 class="font-black text-white text-sm uppercase tracking-wider">IMPLANTAÇÃO</h5>
+                            <p class="text-xs text-zinc-500">Fundações e Processos Base.</p>
+                        </div>
+                    </div>
+                    <svg class="hidden md:block text-zinc-800 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <div class="flex items-center gap-4 opacity-30 grayscale">
+                        <div class="w-12 h-12 rounded-full border-2 border-zinc-800 flex items-center justify-center font-black text-zinc-700">2</div>
+                        <div>
+                            <h5 class="font-black text-zinc-400 text-sm uppercase tracking-wider">ACELERAÇÃO</h5>
+                            <p class="text-xs text-zinc-600">Treinos Técnicos e Vendas.</p>
+                        </div>
+                    </div>
+                    <svg class="hidden md:block text-zinc-800 w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                    <div class="flex items-center gap-4 opacity-30 grayscale">
+                        <div class="w-12 h-12 rounded-full border-2 border-zinc-800 flex items-center justify-center font-black text-zinc-700">3</div>
+                        <div>
+                            <h5 class="font-black text-zinc-400 text-sm uppercase tracking-wider">ESCALA</h5>
+                            <p class="text-xs text-zinc-600">Tráfego Pago e Método MAPA.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal Calendário -->
+    <div x-show="showCalendar" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm"
+         x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95">
+        <div class="bg-zinc-900 border border-zinc-800 w-full max-w-4xl max-h-[90vh] overflow-hidden rounded-3xl shadow-2xl flex flex-col" @click.away="showCalendar = false">
+            <div class="p-6 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50">
+                <div class="flex items-center gap-4">
+                    <div class="bg-orange-600 p-2 rounded-lg">
+                        <svg class="text-white w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black text-white italic">PLANO DE AÇÃO G30 - 2025</h2>
+                        <p class="text-zinc-500 text-[10px] uppercase font-bold tracking-widest">Calendário Semanal Sugerido</p>
+                    </div>
+                </div>
+                <button @click="showCalendar = false" class="p-2 hover:bg-zinc-800 rounded-full transition-colors text-zinc-500 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto">
+                <div class="grid grid-cols-1 gap-4">
+                    <template x-for="item in calendarData" :key="item.dia">
+                        <div class="bg-black/40 border border-zinc-800 p-5 rounded-2xl flex flex-col md:flex-row md:items-center gap-6 hover:border-orange-500/30 transition-all">
+                            <div class="min-w-[120px]">
+                                <span class="text-orange-500 font-black text-xs tracking-tighter block mb-1">DIA</span>
+                                <span class="text-xl font-black text-white" x-text="item.dia"></span>
+                            </div>
+                            
+                            <div class="flex-grow">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="text-orange-600" x-html="item.icon"></div>
+                                    <span class="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Tipo de Postagem</span>
+                                </div>
+                                <p class="text-zinc-100 font-bold leading-tight" x-text="item.post"></p>
+                            </div>
+
+                            <div class="md:w-1/4">
+                               <span class="text-[10px] font-black text-zinc-600 uppercase tracking-widest block mb-1">Objetivo</span>
+                               <span class="text-xs font-bold text-orange-400 bg-orange-400/5 px-2 py-1 rounded border border-orange-400/20" x-text="item.obj"></span>
+                            </div>
+
+                            <div class="md:w-1/5">
+                              <span class="text-[10px] font-black text-zinc-600 uppercase tracking-widest block mb-1">Posicionamento</span>
+                              <p class="text-[11px] text-zinc-500 font-bold uppercase" x-text="item.pos"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            
+            <div class="p-6 border-t border-zinc-800 bg-black/20 text-center">
+                <p class="text-zinc-500 text-xs italic font-medium">
+                    "A constância no digital é o que constrói a sua autoridade no físico."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function dashboard() {
+            return {
+                showCalendar: false,
+                tasks: {
+                    marketing: [
+                        { id: 1, text: "Acessar a Plataforma G30 Pro para direcionamentos", completed: false, hasAction: 'platform' },
+                        { id: 2, text: "Criar Instagram, Facebook, Google Meu Negócio e WhatsApp Business", completed: false },
+                        { id: 3, text: "Montar calendário de postagens e campanhas de inauguração", completed: false, hasAction: 'calendar' },
+                        { id: 4, text: "Definir estratégias de anúncios a partir da reunião de tráfego pago", completed: false },
+                    ],
+                    comercial: [
+                        { id: 5, text: "Estruturar funil de vendas (atendimento, qualificação, proposta, fechamento, pós-venda)", completed: false, hasAction: 'hiring_dash' },
+                        { id: 6, text: "Treinar a equipe em abordagem, scripts e follow-up", completed: false, hasAction: 'manual' },
+                        { id: 7, text: "Implementar CRM ou planilha para controle de leads", completed: false },
+                        { id: 8, text: "Criar processos para registro e acompanhamento de cada atendimento", completed: false },
+                    ],
+                    operacional: [
+                        { id: 9, text: "Padronizar checklist de entrada, vistoria e entrega dos carros", completed: false },
+                        { id: 10, text: "Organizar fluxo de veículos no pátio e exposição na loja", completed: false },
+                        { id: 11, text: "Definir rotina de preparação, higienização e fotografia dos carros", completed: false },
+                        { id: 12, text: "Registrar o estoque", completed: false },
+                    ],
+                    administrativo: [
+                        { id: 13, text: "Formalizar contratos de compra e venda", completed: false, hasAction: 'contracts_training' },
+                        { id: 14, text: "Estruturar processos de documentação e transferência", completed: false },
+                        { id: 15, text: "Organizar arquivos físicos e digitais dos clientes", completed: false },
+                        { id: 16, text: "Definir rotina de pagamentos e recebimentos administrativos", completed: false },
+                    ],
+                    financeiro: [
+                        { id: 17, text: "Abrir conta PJ e organizar fluxo de caixa", completed: false },
+                        { id: 18, text: "Definir controle de custos fixos e variáveis", completed: false },
+                        { id: 19, text: "Planejar pagamentos, recebimentos e conciliação bancária", completed: false },
+                    ]
+                },
+                calendarData: [
+                    { dia: "SEGUNDA", post: "Vídeo de vendas de SUV com chamada específica", pos: "FEED / Status WPP", obj: "Criar autoridade e venda", icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>' },
+                    { dia: "TERÇA", post: "Vídeo de conteúdo de alto valor - Dicas", pos: "FEED / Status WPP", obj: "Gerar confiança e autoridade", icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+                    { dia: "QUARTA", post: "Carrossel de imagens do carro", pos: "FEED / Status WPP", obj: "Captar leads e vendas", icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polygon points="2 17 12 22 22 17"/><polygon points="2 12 12 17 22 12"/></svg>' },
+                    { dia: "QUINTA", post: "Entregas de carro em vídeo", pos: "FEED / Status WPP", obj: "Gerar confiança e vendas", icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>' },
+                    { dia: "SEXTA", post: "Vídeo de vendas com oportunidade única", pos: "FEED / Status WPP", obj: "Gerar vendas e autoridade", icon: '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+                ],
+                get progress() {
+                    let total = 0;
+                    let completed = 0;
+                    Object.keys(this.tasks).forEach(cat => {
+                        total += this.tasks[cat].length;
+                        completed += this.tasks[cat].filter(t => t.completed).length;
+                    });
+                    return total === 0 ? 0 : Math.round((completed / total) * 100);
+                }
+            };
+        }
+    </script>
+</body>
+</html>
